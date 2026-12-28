@@ -96,9 +96,9 @@ colour edges of Studio, and the deliberate plainness of Clinic.
 
 It is generated from this repository's own parts. The stage is
 `references/components/stage.css` verbatim, the behaviour is
-`references/components/deck.js` verbatim, and every palette is copied out of
-`presets.md`. If a preset changes, the preview is wrong until it is rebuilt, and
-that is the point: it cannot drift into being a prettier lie than the real thing.
+`references/components/deck.js` verbatim. The palettes are copied by hand from
+`presets.md` into `scripts/build_style_previews.py`. If a preset changes, update
+the palette there too and rebuild, or the preview will be out of date.
 
 Note what is *not* on those slides. No preset name, no "Option A", no caption
 explaining the style. `style-index.json` says a preview must look like a real

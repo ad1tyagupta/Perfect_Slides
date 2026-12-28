@@ -6,10 +6,10 @@ One title slide per preset in references/design/presets.md, each carrying that
 preset's own palette, fonts and signature move. The file is composed from the
 repository's own parts rather than written by hand: the stage is
 references/components/stage.css verbatim, the behaviour is
-references/components/deck.js verbatim, and every palette below is copied out
-of presets.md.
+references/components/deck.js verbatim. The palettes below were copied by hand
+from presets.md, so they do not update on their own.
 
-Run it after changing a preset, or the preview starts lying about the preset.
+After changing a preset, update its palette here too, then run this script.
 
 Usage:
     python build_style_previews.py
@@ -362,7 +362,7 @@ SLIDES = """
   <section class="slide" data-style="graphite">
     <div class="pad">
       <div class="kick reveal" style="--d:.05">Series A &middot; Confidential</div>
-      <h1 class="reveal" style="--d:.15">We are three weeks from
+      <h1 class="reveal" style="--d:.15">We are eleven weeks from
          <span>running out of road.</span></h1>
       <div class="meta reveal" style="--d:.32">
         <div><b>11</b>weeks of runway</div>

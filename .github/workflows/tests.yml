@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  decks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Scripts compile
+        run: python -m compileall -q scripts
+      - name: JSON files parse
+        run: git ls-files '*.json' | xargs -n1 python -m json.tool >/dev/null
+      - name: Style previews match their build script
+        run: |
+          python scripts/build_style_previews.py
+          git diff --exit-code examples/style-previews.html
+      - name: PowerPoint example builds
+        run: python scripts/build_pptx.py examples/checkout-recovery.deck.json /tmp/deck.pptx
+      - name: Example decks pass the layout checker
+        run: |
+          python scripts/verify_deck.py examples/checkout-recovery.html
+          python scripts/verify_deck.py examples/style-previews.html

@@ -1,5 +1,7 @@
 # Perfect Slides
 
+[![tests](https://github.com/ad1tyagupta/Perfect_Slides/actions/workflows/tests.yml/badge.svg)](https://github.com/ad1tyagupta/Perfect_Slides/actions/workflows/tests.yml)
+
 Build presentations people actually remember. Ask your coding agent for a deck,
 answer a handful of questions once, and get an animated HTML presentation, an
 editable PowerPoint file, or both.
